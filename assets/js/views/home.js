@@ -44,8 +44,9 @@ export default {
             </div>
 
             <!-- Titre Révélé Mot par Mot avec Nuances Harmoniques Premium -->
-            <h1 id="hero-split-title" class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0B1B2B] leading-[1.12] tracking-tight" data-stagger-item>
-              Bienvenue chez <span class="brand-wordmark"><span class="brand-word-multi">MULTI</span> <span class="brand-word-business">BUSINESS</span> <span class="brand-word-sarl">SARL</span></span>
+            <h1 id="hero-split-title" class="font-serif text-2xl min-[380px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0B1B2B] leading-[1.18] tracking-tight" data-stagger-item>
+              <span class="block text-slate-900 mb-1 sm:mb-1.5">Bienvenue chez</span>
+              <span class="brand-wordmark"><span class="brand-word-multi">MULTI</span> <span class="brand-word-business">BUSINESS</span> <span class="brand-word-sarl">SARL</span></span>
             </h1>
 
             <!-- Accroche Métier Complète avec Contraste Renforcé -->

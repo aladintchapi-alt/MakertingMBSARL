@@ -37,12 +37,16 @@
   --color-brand-marine: #0B1B2B;
 
   /* Tokens Sémantiques : Titre Hero Nuances Harmoniques (Contraste AAA/AA >= 5.4:1 sur fond clair) */
-  --brand-word-multi-from: #0A2E6E;   /* Saphir bleu nuit profond */
-  --brand-word-multi-to: #1E40AF;     /* Bleu royal élégant */
-  --brand-word-business-from: #044E3D; /* Émeraude impériale profonde */
-  --brand-word-business-to: #0F766E;   /* Sarcelle noble / Teal */
-  --brand-word-sarl-from: #78350F;     /* Ambre ambré profond */
-  --brand-word-sarl-to: #9A3412;       /* Bronze chaud / Or cuivré */
+  --brand-word-multi-from: #064E3B;    /* Émeraude impériale profonde Cameroun */
+  --brand-word-multi-mid: #059669;     /* Vert camerounais radieux */
+  --brand-word-multi-to: #10B981;      /* Éclat menthe précieux */
+  --brand-word-business-from: #881337; /* Rubis carmin velours profond */
+  --brand-word-business-mid: #DC2626;  /* Rouge souverain Cameroun */
+  --brand-word-business-to: #EF4444;   /* Éclat carmin éclatant */
+  --brand-word-sarl-from: #A16207;     /* Base or antique noble pour le contraste */
+  --brand-word-sarl-mid: #EAB308;      /* Jaune vif éclatant du Cameroun */
+  --brand-word-sarl-bright: #FACC15;   /* Jaune canari radieux */
+  --brand-word-sarl-to: #FFDF00;       /* Jaune pur solaire resplendissant */
 
   /* Tokens Sémantiques : Bulle Animée "En direct" */
   --live-badge-bg: rgba(255, 255, 255, 0.92);
@@ -836,8 +840,10 @@ body.cursor-hover #custom-cursor-ring {
 /* ========================================================================= */
 .brand-wordmark {
   position: relative;
-  display: inline;
+  display: inline-block;
   font-weight: 800;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 /* Reflet subtil unique à l'apparition */
@@ -873,44 +879,64 @@ body.cursor-hover #custom-cursor-ring {
 }
 
 .brand-word-multi {
-  color: var(--brand-word-multi-from);
-  background: linear-gradient(135deg, var(--brand-word-multi-from) 0%, var(--brand-word-multi-to) 100%);
+  color: var(--brand-word-multi-mid);
+  background: linear-gradient(135deg, var(--brand-word-multi-from) 0%, var(--brand-word-multi-mid) 48%, var(--brand-word-multi-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  filter: drop-shadow(0 1px 1.5px rgba(6, 78, 59, 0.20));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
 .brand-word-business {
-  color: var(--brand-word-business-from);
-  background: linear-gradient(135deg, var(--brand-word-business-from) 0%, var(--brand-word-business-to) 100%);
+  color: var(--brand-word-business-mid);
+  background: linear-gradient(135deg, var(--brand-word-business-from) 0%, var(--brand-word-business-mid) 48%, var(--brand-word-business-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  filter: drop-shadow(0 1px 1.5px rgba(136, 19, 55, 0.20));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
 }
 
 .brand-word-sarl {
-  color: var(--brand-word-sarl-from);
-  background: linear-gradient(135deg, var(--brand-word-sarl-from) 0%, var(--brand-word-sarl-to) 100%);
+  color: #CA8A04;
+  background: linear-gradient(135deg, var(--brand-word-sarl-from) 0%, #CA8A04 22%, var(--brand-word-sarl-mid) 50%, var(--brand-word-sarl-bright) 78%, var(--brand-word-sarl-to) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
+  filter: drop-shadow(0 1px 1.5px rgba(161, 98, 7, 0.28));
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+}
+
+/* Micro-interaction prestige au survol */
+.brand-wordmark:hover .brand-word-multi {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 4px rgba(6, 78, 59, 0.30));
+}
+.brand-wordmark:hover .brand-word-business {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 4px rgba(136, 19, 55, 0.30));
+}
+.brand-wordmark:hover .brand-word-sarl {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 2px 4px rgba(161, 98, 7, 0.35));
 }
 
 /* Repli CSS sécurisé pour les navigateurs ne supportant pas background-clip: text */
 @supports not (-webkit-background-clip: text) {
   .brand-word-multi {
-    color: var(--brand-word-multi-from) !important;
+    color: var(--brand-word-multi-mid) !important;
     -webkit-text-fill-color: initial !important;
   }
   .brand-word-business {
-    color: var(--brand-word-business-from) !important;
+    color: var(--brand-word-business-mid) !important;
     -webkit-text-fill-color: initial !important;
   }
   .brand-word-sarl {
-    color: var(--brand-word-sarl-from) !important;
+    color: var(--brand-word-sarl-mid) !important;
     -webkit-text-fill-color: initial !important;
   }
 }

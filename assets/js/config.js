@@ -106,7 +106,7 @@ export const CONFIG = {
       {
         id: "choix",
         serviceId: "recherche-local",
-        url: "https://apps.multibusiness.cm/locataire/choix",
+        url: "https://apps.multibusiness.cm/locataire/gestion-locative",
         question: "Vous recherchez un local ?",
         subtext: "Trouvez le local qui vous correspond, en quelques clics.",
         cta: "Trouver un local",
