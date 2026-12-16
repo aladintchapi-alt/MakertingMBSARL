@@ -9,6 +9,7 @@ import { init3DPhoneViewer, destroy3DPhoneViewer } from '../scene3d.js';
 import { icon, iconBadge } from '../icons.js';
 import { PremiumMapController } from '../modules/map/map-controller.js';
 import { renderAppReferralCard, renderLiveBadge } from '../components/app-referral-card.js';
+import { renderRentalJourneySection, initRentalJourney } from '../components/rental-journey.js';
 import { PremiumSlideshow } from '../modules/slideshow/index.js';
 
 export default {
@@ -99,9 +100,125 @@ export default {
       </section>
 
       <!-- ================================================================= -->
-      <!-- SECTION 2 : À PROPOS CONDENSÉ + BLOC PDG + DIAPORAMA (Fond Blanc Pur) -->
+      <!-- SECTION 2 : LES 14 ÉTAPES DU PARCOURS LOCATIF (Exclusif)        -->
       <!-- ================================================================= -->
-      <section class="py-0 bg-white border-y border-slate-200 overflow-hidden">
+      ${renderRentalJourneySection()}
+
+      <!-- ================================================================= -->
+      <!-- SECTION 3 : PARTENAIRES INSTITUTIONNELS & CHIFFRES CLÉS           -->
+      <!-- ================================================================= -->
+      <section class="py-16 sm:py-20 bg-white border-b border-slate-200 relative overflow-hidden">
+        <div class="container max-w-7xl mx-auto px-4">
+          
+          <!-- En-tête Partenaires Institutionnels & Écosystème Agréé -->
+          <div class="mb-12 text-center max-w-3xl mx-auto" data-reveal="up">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-extrabold uppercase tracking-widest mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              <span>Écosystème Officiel & Agréé</span>
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl md:text-4xl font-extrabold text-marine-950 leading-tight mb-3">
+              Partenaires Institutionnels & Écosystème Agréé
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base">
+              Une synergie directe avec les institutions publiques, juridiques et financières majeures du Cameroun.
+            </p>
+          </div>
+
+          <!-- Grille Agrandie & Colorée des 6 Partenaires -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-14" data-reveal="up">
+            
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-100 via-slate-50 to-blue-100/70 border-2 border-blue-300 hover:border-blue-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-slate-800 to-blue-900 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('scale', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-slate-950 leading-snug">Autorités Judiciaires</h3>
+                <p class="text-xs sm:text-sm text-blue-900/80 font-medium mt-0.5">Tribunaux, baux OHADA & sécurisation légale</p>
+              </div>
+            </div>
+
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-indigo-100 via-blue-50 to-indigo-100/70 border-2 border-indigo-300 hover:border-indigo-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('landmark', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-indigo-950 leading-snug">DGI Cameroun (Fiscalité)</h3>
+                <p class="text-xs sm:text-sm text-indigo-900/80 font-medium mt-0.5">Déclarations fiscales, NIU & conformité DSF</p>
+              </div>
+            </div>
+
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-100 via-teal-50 to-emerald-100/70 border-2 border-emerald-300 hover:border-emerald-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('briefcase', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-emerald-950 leading-snug">CFCE (Création Entreprise)</h3>
+                <p class="text-xs sm:text-sm text-emerald-900/80 font-medium mt-0.5">Guichet unique, RCCM & immatriculation 72h</p>
+              </div>
+            </div>
+
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-sky-100 via-cyan-50 to-sky-100/70 border-2 border-sky-300 hover:border-sky-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-700 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('ship', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-sky-950 leading-snug">Douane Camerounaise & Port</h3>
+                <p class="text-xs sm:text-sm text-sky-900/80 font-medium mt-0.5">CAMCIS, transit portuaire Douala & Kribi</p>
+              </div>
+            </div>
+
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-violet-100 via-purple-50 to-violet-100/70 border-2 border-violet-300 hover:border-violet-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-700 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('shield-check', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-violet-950 leading-snug">Huissiers & Avocats</h3>
+                <p class="text-xs sm:text-sm text-violet-900/80 font-medium mt-0.5">Représentation juridique totale & constats</p>
+              </div>
+            </div>
+
+            <div class="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-100 via-yellow-50 to-amber-100/75 border-2 border-amber-300 hover:border-amber-500 shadow-sm hover:shadow-lg transition-all duration-300 text-left">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform" aria-hidden="true">
+                ${icon('wallet', { class: 'w-6 h-6 sm:w-7 sm:h-7 text-white' })}
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-serif text-base sm:text-lg font-extrabold text-amber-950 leading-snug">Orange Money & MTN MoMo</h3>
+                <p class="text-xs sm:text-sm text-amber-900/80 font-medium mt-0.5">Paiements digitaux & reversements directs</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 4 Compteurs Numériques Animés -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center" data-reveal="up">
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
+              <div class="font-mono text-3xl md:text-4xl font-extrabold text-mint-700 mb-1" data-counter="1250" data-prefix="+">1250</div>
+              <span class="text-xs md:text-sm font-semibold text-slate-700">Lots & Biens sous gestion</span>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
+              <div class="font-mono text-3xl md:text-4xl font-extrabold text-marine-900 mb-1" data-counter="100" data-suffix="%">98%</div>
+              <span class="text-xs md:text-sm font-semibold text-slate-700">Taux de recouvrement ponctuel</span>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
+              <div class="font-mono text-3xl md:text-4xl font-extrabold text-amber-600 mb-1" data-counter="72" data-suffix="h">72h</div>
+              <span class="text-xs md:text-sm font-semibold text-slate-700">Création Entreprise (CFCE)</span>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
+              <div class="font-mono text-3xl md:text-4xl font-extrabold text-indigo-600 mb-1" data-counter="10" data-prefix="+" data-suffix=" ans">10 ans</div>
+              <span class="text-xs md:text-sm font-semibold text-slate-700">D'expertise au cameroun</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION 4 : DIRECTION & VISION + BLOC PDG + DIAPORAMA (Après étapes) -->
+      <!-- ================================================================= -->
+      <section class="py-0 bg-white border-b border-slate-200 overflow-hidden">
         <div class="container max-w-7xl mx-auto px-4 pt-16 pb-5">
           
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
@@ -153,53 +270,7 @@ export default {
               <div data-slideshow="gestion-locative" data-aspect-ratio="16/9" data-aspect-mobile="4/5" data-aspect-tablet="16/10" class="w-full"></div>
             </div>
 
-
           </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 3 : BANDEAU DE CONFIANCE & CHIFFRES CLÉS (Fond Blanc Pur) -->
-      <!-- ================================================================= -->
-      <section class="py-12 bg-white border-y border-slate-200">
-        <div class="container max-w-7xl mx-auto px-4">
-          
-          <!-- Marquee continu des partenaires de confiance -->
-          <div class="mb-10 text-center">
-            <span class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-4">Partenaires Institutionnels & Écosystème Agréé</span>
-            <div class="flex flex-wrap items-center justify-center gap-6 md:gap-12 opacity-85 text-xs font-mono font-bold text-slate-600">
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">Autorités Judiciaires</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">DGI Cameroun (Fiscalité)</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">CFCE (Création Entreprise)</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">Douane Camerounaise & Port</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">Huissiers & Avocats</span>
-              <span class="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200">Orange Money & MTN MoMo</span>
-            </div>
-          </div>
-
-          <!-- 4 Compteurs Numériques Animés -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center" data-reveal="up">
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
-              <div class="font-mono text-3xl md:text-4xl font-extrabold text-mint-700 mb-1" data-counter="1250" data-prefix="+">1250</div>
-              <span class="text-xs md:text-sm font-semibold text-slate-700">Lots & Biens sous gestion</span>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
-              <div class="font-mono text-3xl md:text-4xl font-extrabold text-marine-900 mb-1" data-counter="100" data-suffix="%">98%</div>
-              <span class="text-xs md:text-sm font-semibold text-slate-700">Taux de recouvrement ponctuel</span>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
-              <div class="font-mono text-3xl md:text-4xl font-extrabold text-amber-600 mb-1" data-counter="72" data-suffix="h">72h</div>
-              <span class="text-xs md:text-sm font-semibold text-slate-700">Création Entreprise (CFCE)</span>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm">
-              <div class="font-mono text-3xl md:text-4xl font-extrabold text-indigo-600 mb-1" data-counter="10" data-prefix="+" data-suffix=" ans">10 ans</div>
-              <span class="text-xs md:text-sm font-semibold text-slate-700">D'expertise au cameroun</span>
-            </div>
-          </div>
-
         </div>
       </section>
 
@@ -1157,6 +1228,10 @@ export default {
   async init(container = (typeof document !== 'undefined' ? document.getElementById('app') || document : null)) {
     console.log('[Home View] init() exécuté');
     if (!container) return;
+
+    // 0. Filtrage interactif des 14 Étapes du Parcours Locatif
+    const cleanupJourney = initRentalJourney(container);
+    if (cleanupJourney) this._cleanups.push(cleanupJourney);
 
     // 1. Initialisation de la scène 3D Three.js pour l'iPhone Mobile
     const phoneContainer = container.querySelector('#home-3d-phone-container');

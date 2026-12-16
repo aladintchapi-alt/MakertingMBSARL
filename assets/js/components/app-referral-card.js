@@ -109,18 +109,20 @@ function renderPrimaryReferralRow(link) {
 
   const theme = isViolet ? {
     border: 'border-violet-300 hover:border-violet-500',
-    bg: 'bg-gradient-to-r from-violet-50/95 via-purple-50/70 to-indigo-50/50',
-    badgeBg: 'bg-[#7C3AED] text-white',
-    hoverText: 'group-hover:text-purple-950',
+    bg: 'bg-gradient-to-br from-violet-100 via-purple-50 to-indigo-100/70 hover:from-violet-200/80 hover:to-purple-100',
+    badgeBg: 'bg-gradient-to-r from-violet-700 to-indigo-700 text-white shadow-2xs',
+    titleText: 'text-violet-950',
+    subText: 'text-violet-900/85',
     ctaText: 'text-violet-800',
-    iconBg: 'bg-[#7C3AED] text-white'
+    iconBg: 'bg-gradient-to-br from-violet-600 to-indigo-700 text-white shadow-md'
   } : {
     border: 'border-emerald-300 hover:border-emerald-500',
-    bg: 'bg-gradient-to-r from-emerald-50/95 via-teal-50/70 to-mint-50/50',
-    badgeBg: 'bg-emerald-600 text-white',
-    hoverText: 'group-hover:text-emerald-950',
+    bg: 'bg-gradient-to-br from-emerald-100 via-teal-50 to-emerald-100/70 hover:from-emerald-200/80 hover:to-teal-100',
+    badgeBg: 'bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-2xs',
+    titleText: 'text-emerald-950',
+    subText: 'text-emerald-900/85',
     ctaText: 'text-emerald-800',
-    iconBg: 'bg-emerald-600 text-white'
+    iconBg: 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md'
   };
 
   return `
@@ -128,18 +130,18 @@ function renderPrimaryReferralRow(link) {
        target="_blank" 
        rel="noopener noreferrer" 
        role="listitem"
-       class="group referral-link-row flex items-center justify-between p-2.5 sm:p-3 rounded-2xl ${theme.bg} border-2 ${theme.border} hover:shadow-md transition-all duration-200 min-h-[58px]"
+       class="group referral-link-row flex items-center justify-between p-2.5 sm:p-3 rounded-2xl ${theme.bg} border-2 ${theme.border} shadow-sm hover:shadow-md transition-all duration-200 min-h-[58px]"
        aria-label="${link.ariaLabel || (link.question + ', s\'ouvre dans un nouvel onglet')}">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${theme.iconBg} flex items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${theme.iconBg} flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
           ${icon(link.icon || (isViolet ? 'wallet' : 'search'), { class: 'w-4 h-4 sm:w-5 sm:h-5 text-white' })}
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h4 class="font-bold text-xs sm:text-sm text-marine-900 ${theme.hoverText} transition-colors leading-snug">${link.question}</h4>
-            <span class="px-1.5 py-0.2 rounded text-[9px] font-black uppercase ${theme.badgeBg} leading-tight">Priorité</span>
+            <h4 class="font-bold text-xs sm:text-sm ${theme.titleText} transition-colors leading-snug">${link.question}</h4>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${theme.badgeBg} leading-tight">Priorité</span>
           </div>
-          <p class="text-[11px] text-slate-600 truncate mt-0.5">${link.subtext}</p>
+          <p class="text-[11px] ${theme.subText} font-medium truncate mt-0.5">${link.subtext}</p>
         </div>
       </div>
       <div class="flex items-center gap-1 flex-shrink-0 ${theme.ctaText} font-bold text-xs">
@@ -160,33 +162,45 @@ function renderReferralRow(link, index) {
 
   const colorStyles = {
     mint: {
-      badge: 'bg-emerald-50 text-emerald-700 border-emerald-200 group-hover:bg-emerald-100 group-hover:text-emerald-800',
-      hoverBorder: 'hover:border-emerald-400 hover:bg-emerald-50/40',
-      arrow: 'text-emerald-700'
+      row: 'bg-gradient-to-br from-teal-100/90 via-emerald-50 to-teal-100/60 border-teal-300 hover:border-teal-500 hover:from-teal-200/75 hover:to-emerald-100/70',
+      badge: 'bg-gradient-to-br from-teal-600 to-emerald-700 text-white shadow-sm',
+      title: 'text-teal-950',
+      subtext: 'text-teal-900/85',
+      arrow: 'text-teal-800'
     },
     amber: {
-      badge: 'bg-amber-50 text-amber-800 border-amber-200 group-hover:bg-amber-100 group-hover:text-amber-900',
-      hoverBorder: 'hover:border-amber-400 hover:bg-amber-50/40',
-      arrow: 'text-amber-700'
+      row: 'bg-gradient-to-br from-amber-100/95 via-yellow-50 to-amber-100/65 border-amber-300 hover:border-amber-500 hover:from-amber-200/80 hover:to-yellow-100/70',
+      badge: 'bg-gradient-to-br from-amber-600 to-orange-600 text-white shadow-sm',
+      title: 'text-amber-950',
+      subtext: 'text-amber-900/85',
+      arrow: 'text-amber-800'
     },
     indigo: {
-      badge: 'bg-indigo-50 text-indigo-700 border-indigo-200 group-hover:bg-indigo-100 group-hover:text-indigo-800',
-      hoverBorder: 'hover:border-indigo-400 hover:bg-indigo-50/40',
-      arrow: 'text-indigo-700'
+      row: 'bg-gradient-to-br from-indigo-100/90 via-blue-50 to-indigo-100/60 border-indigo-300 hover:border-indigo-500 hover:from-indigo-200/75 hover:to-blue-100/70',
+      badge: 'bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-sm',
+      title: 'text-indigo-950',
+      subtext: 'text-indigo-900/85',
+      arrow: 'text-indigo-800'
     },
     ocean: {
-      badge: 'bg-sky-50 text-sky-700 border-sky-200 group-hover:bg-sky-100 group-hover:text-sky-800',
-      hoverBorder: 'hover:border-sky-400 hover:bg-sky-50/40',
-      arrow: 'text-sky-700'
+      row: 'bg-gradient-to-br from-sky-100/90 via-cyan-50 to-sky-100/60 border-sky-300 hover:border-sky-500 hover:from-sky-200/75 hover:to-cyan-100/70',
+      badge: 'bg-gradient-to-br from-sky-600 to-cyan-700 text-white shadow-sm',
+      title: 'text-sky-950',
+      subtext: 'text-sky-900/85',
+      arrow: 'text-sky-800'
     },
     violet: {
-      badge: 'bg-violet-50 text-violet-700 border-violet-200 group-hover:bg-violet-100 group-hover:text-violet-800',
-      hoverBorder: 'hover:border-violet-400 hover:bg-violet-50/40',
-      arrow: 'text-violet-700'
+      row: 'bg-gradient-to-br from-violet-100/90 via-purple-50 to-violet-100/60 border-violet-300 hover:border-violet-500 hover:from-violet-200/75 hover:to-purple-100/70',
+      badge: 'bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-sm',
+      title: 'text-violet-950',
+      subtext: 'text-violet-900/85',
+      arrow: 'text-violet-800'
     },
     lime: {
-      badge: 'bg-lime-50 text-emerald-900 border-lime-300 group-hover:bg-lime-100',
-      hoverBorder: 'hover:border-lime-400 hover:bg-lime-50/40',
+      row: 'bg-gradient-to-br from-lime-100/90 via-emerald-50 to-lime-100/60 border-lime-400 hover:border-lime-600 hover:from-lime-200/75 hover:to-emerald-100/70',
+      badge: 'bg-gradient-to-br from-lime-700 to-emerald-700 text-white shadow-sm',
+      title: 'text-emerald-950',
+      subtext: 'text-emerald-900/85',
       arrow: 'text-emerald-800'
     }
   };
@@ -198,20 +212,20 @@ function renderReferralRow(link, index) {
        target="_blank" 
        rel="noopener noreferrer" 
        role="listitem"
-       class="group referral-link-row flex items-center justify-between p-2 sm:p-2.5 rounded-2xl bg-white border border-slate-200/90 ${scheme.hoverBorder} hover:shadow-xs transition-all duration-200 min-h-[56px] sm:min-h-[52px]"
+       class="group referral-link-row flex items-center justify-between p-2 sm:p-2.5 rounded-2xl border-2 ${scheme.row} shadow-xs hover:shadow-md transition-all duration-200 min-h-[56px] sm:min-h-[52px]"
        aria-label="${link.ariaLabel || (link.question + ', s\'ouvre dans un nouvel onglet')}">
       <div class="flex items-center gap-2.5 min-w-0 pr-1">
-        <div class="w-8 h-8 rounded-xl border flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 ${scheme.badge}" aria-hidden="true">
-          ${icon(link.icon, { class: 'w-4 h-4' })}
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 ${scheme.badge}" aria-hidden="true">
+          ${icon(link.icon, { class: 'w-4 h-4 text-white' })}
         </div>
         <div class="min-w-0">
-          <h4 class="font-bold text-xs text-marine-900 group-hover:text-slate-950 transition-colors leading-tight truncate">${link.question}</h4>
-          <p class="text-[10px] sm:text-[11px] text-slate-500 truncate mt-0.5">${link.subtext}</p>
+          <h4 class="font-bold text-xs ${scheme.title} transition-colors leading-tight truncate">${link.question}</h4>
+          <p class="text-[10px] sm:text-[11px] ${scheme.subtext} font-medium truncate mt-0.5">${link.subtext}</p>
         </div>
       </div>
       <div class="flex items-center gap-1 flex-shrink-0 ${scheme.arrow} text-xs font-semibold">
         <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
         </svg>
       </div>
     </a>
@@ -229,24 +243,24 @@ function renderLocationReferralRow() {
        target="_blank" 
        rel="noopener noreferrer" 
        role="listitem"
-       class="group referral-link-row flex items-center justify-between p-2.5 sm:p-2.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 hover:border-emerald-400 hover:bg-emerald-50/30 hover:shadow-xs transition-all duration-200 min-h-[56px] sm:min-h-[50px]"
+       class="group referral-link-row flex items-center justify-between p-2.5 sm:p-2.5 rounded-2xl bg-gradient-to-br from-rose-100/95 via-pink-50 to-rose-100/65 border-2 border-rose-300 hover:border-rose-500 hover:from-rose-200/80 hover:to-pink-100/70 shadow-xs hover:shadow-md transition-all duration-200 min-h-[56px] sm:min-h-[50px]"
        aria-label="Voir MULTI BUSINESS SARL sur Google Maps (s'ouvre dans un nouvel onglet)">
       <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105 group-hover:bg-emerald-100" aria-hidden="true">
-          ${icon('map-pin', { class: 'w-4 h-4 text-emerald-700' })}
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-rose-600 to-red-700 text-white shadow-sm flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-105" aria-hidden="true">
+          ${icon('map-pin', { class: 'w-4 h-4 text-white' })}
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h4 class="font-bold text-xs text-marine-900 group-hover:text-emerald-950 transition-colors leading-tight truncate">Vous cherchez notre adresse ?</h4>
-            <span class="px-1.5 py-0.2 rounded text-[9px] font-bold uppercase bg-slate-200 text-slate-700 leading-tight">Siège</span>
+            <h4 class="font-bold text-xs text-rose-950 transition-colors leading-tight truncate">Vous cherchez notre adresse ?</h4>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-rose-700 text-white leading-tight">Siège</span>
           </div>
-          <p class="text-[10px] sm:text-[11px] text-slate-500 truncate mt-0.5">Retrouvez-nous à Dakar (Douala), Immeuble Express Union.</p>
+          <p class="text-[10px] sm:text-[11px] text-rose-900/85 font-medium truncate mt-0.5">Retrouvez-nous à Dakar (Douala), Immeuble Express Union.</p>
         </div>
       </div>
-      <div class="flex items-center gap-1 flex-shrink-0 text-emerald-800 text-xs font-semibold">
-        <span class="hidden sm:inline text-[11px] text-emerald-700 group-hover:text-emerald-900 transition-colors">Google Maps</span>
+      <div class="flex items-center gap-1 flex-shrink-0 text-rose-800 text-xs font-semibold">
+        <span class="hidden sm:inline text-[11px] text-rose-800 group-hover:text-rose-950 transition-colors">Google Maps</span>
         <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
         </svg>
       </div>
     </a>
