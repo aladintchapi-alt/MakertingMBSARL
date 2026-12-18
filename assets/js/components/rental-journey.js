@@ -216,21 +216,21 @@ function renderJourneyCard(step) {
               ${icon(step.icon, { class: 'w-6 h-6 text-white' })}
             </div>
             <div class="min-w-0">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider ${step.stepBadgeClass} shadow-2xs">
+              <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider ${step.stepBadgeClass} shadow-2xs">
                 Étape ${step.number}
               </span>
-              <span class="block mt-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${step.roleBadgeClass}">
+              <span class="block mt-1.5 inline-flex items-center px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold border ${step.roleBadgeClass}">
                 ${step.roleLabel}
               </span>
             </div>
           </div>
         </div>
 
-        <div class="space-y-2">
-          <h3 class="font-serif text-lg sm:text-xl font-extrabold ${step.titleClass} leading-snug">
+        <div class="space-y-2.5">
+          <h3 class="font-serif text-xl sm:text-2xl font-extrabold ${step.titleClass} leading-snug">
             ${step.title}
           </h3>
-          <p class="${step.bodyClass} text-xs sm:text-sm font-medium leading-relaxed">
+          <p class="${step.bodyClass} text-base sm:text-[17px] md:text-lg font-medium leading-relaxed">
             ${step.description}
           </p>
         </div>
@@ -251,8 +251,8 @@ export function renderRentalJourneySection() {
         </div>
 
         <!-- Barre de Filtrage Interactif par Profil -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-10 p-3.5 sm:px-6 sm:py-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-3xl mx-auto">
-          <span class="text-xs sm:text-sm font-bold text-slate-800 whitespace-nowrap">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-10 p-4 sm:px-6 sm:py-4 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-3xl mx-auto">
+          <span class="text-sm sm:text-base font-bold text-slate-800 whitespace-nowrap">
             Afficher le parcours selon votre profil :
           </span>
           <div class="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2" role="tablist" aria-label="Filtrer les étapes du parcours locatif">
@@ -260,25 +260,25 @@ export function renderRentalJourneySection() {
                     role="tab"
                     aria-selected="false"
                     data-journey-filter="locataire"
-                    class="journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-indigo-50 hover:border-indigo-400 transition-all inline-flex items-center gap-2">
+                    class="journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-indigo-50 hover:border-indigo-400 transition-all inline-flex items-center gap-2">
               <span>Locataire</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-900">8</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900">8</span>
             </button>
             <button type="button"
                     role="tab"
                     aria-selected="false"
                     data-journey-filter="bailleur"
-                    class="journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-emerald-50 hover:border-emerald-400 transition-all inline-flex items-center gap-2">
+                    class="journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-emerald-50 hover:border-emerald-400 transition-all inline-flex items-center gap-2">
               <span>Bailleur</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900">6</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">6</span>
             </button>
             <button type="button"
                     role="tab"
                     aria-selected="true"
                     data-journey-filter="all"
-                    class="journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-marine-950 bg-marine-950 text-white shadow-sm transition-all inline-flex items-center gap-2">
+                    class="journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-marine-950 bg-marine-950 text-white shadow-sm transition-all inline-flex items-center gap-2">
               <span>Toutes</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 text-white">14</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/20 text-white">14</span>
             </button>
           </div>
         </div>
@@ -312,22 +312,22 @@ export function initRentalJourney(container) {
 
       if (isSelected) {
         if (btnFilter === 'locataire') {
-          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-indigo-700 bg-gradient-to-r from-indigo-700 to-blue-700 text-white shadow-sm transition-all inline-flex items-center gap-2';
+          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-indigo-700 bg-gradient-to-r from-indigo-700 to-blue-700 text-white shadow-sm transition-all inline-flex items-center gap-2';
         } else if (btnFilter === 'bailleur') {
-          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emerald-700 bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm transition-all inline-flex items-center gap-2';
+          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-emerald-700 bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm transition-all inline-flex items-center gap-2';
         } else {
-          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-marine-950 bg-marine-950 text-white shadow-sm transition-all inline-flex items-center gap-2';
+          btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-marine-950 bg-marine-950 text-white shadow-sm transition-all inline-flex items-center gap-2';
         }
-        if (countBadge) countBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20 text-white';
+        if (countBadge) countBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/20 text-white';
       } else {
-        btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 transition-all inline-flex items-center gap-2';
+        btn.className = 'journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 transition-all inline-flex items-center gap-2';
         if (countBadge) {
           if (btnFilter === 'locataire') {
-            countBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-900';
+            countBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900';
           } else if (btnFilter === 'bailleur') {
-            countBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-900';
+            countBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900';
           } else {
-            countBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-900';
+            countBadge.className = 'px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-900';
           }
         }
       }
