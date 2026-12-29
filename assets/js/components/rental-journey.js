@@ -217,7 +217,7 @@ function renderJourneyCard(step) {
             </div>
             <div class="min-w-0">
               <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-wider ${step.stepBadgeClass} shadow-2xs">
-                Étape ${step.number}
+                Point ${step.number}
               </span>
               <span class="block mt-1.5 inline-flex items-center px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold border ${step.roleBadgeClass}">
                 ${step.roleLabel}
@@ -244,18 +244,18 @@ export function renderRentalJourneySection() {
     <section id="parcours-locatif-section" class="py-16 sm:py-20 bg-[#FAF9F5] border-y border-slate-200/90 relative overflow-hidden">
       <div class="container max-w-7xl mx-auto px-4 relative z-10">
         <!-- En-tête épuré -->
-        <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-10" data-reveal="up">
+        <div class="max-w-4xl mx-auto text-center mb-8 sm:mb-10" data-reveal="up">
           <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold text-marine-950 leading-tight">
-            Les 14 Étapes du Parcours Locatif
+            Nos compétences en gestion locative définies en 14 points
           </h2>
         </div>
 
         <!-- Barre de Filtrage Interactif par Profil -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 mb-10 p-4 sm:px-6 sm:py-4 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-3xl mx-auto">
           <span class="text-sm sm:text-base font-bold text-slate-800 whitespace-nowrap">
-            Afficher le parcours selon votre profil :
+            Filtrer nos compétences selon votre profil :
           </span>
-          <div class="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2" role="tablist" aria-label="Filtrer les étapes du parcours locatif">
+          <div class="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2" role="tablist" aria-label="Filtrer les points de compétences en gestion locative">
             <button type="button"
                     role="tab"
                     aria-selected="false"
@@ -277,7 +277,7 @@ export function renderRentalJourneySection() {
                     aria-selected="true"
                     data-journey-filter="all"
                     class="journey-filter-btn px-4 py-2 rounded-xl text-sm font-bold border border-marine-950 bg-marine-950 text-white shadow-sm transition-all inline-flex items-center gap-2">
-              <span>Toutes</span>
+              <span>Tous</span>
               <span class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/20 text-white">14</span>
             </button>
           </div>
